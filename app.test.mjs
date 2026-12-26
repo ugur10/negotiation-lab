@@ -1,0 +1,104 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
+
+const html = readFileSync(new URL("./index.html", import.meta.url), "utf8");
+const js = html.split("<script>")[1].split("</script>")[0];
+
+// Each test gets a new storage partition and minimal document.
+function check(name, scenario) {
+  test(name, () => {
+    const nodes = new Map();
+    const storage = new Map();
+    const document = {
+      querySelector(key) {
+        if (!nodes.has(key)) nodes.set(key, { querySelector: () => null });
+        return nodes.get(key);
+      },
+      querySelectorAll: () => [],
+    };
+    runInNewContext(js + "\n" + scenario, {
+      assert,
+      document,
+      window: { scrollTo() {} },
+      confirm: () => true,
+      localStorage: { getItem: (k) => storage.get(k), setItem: (k, v) => storage.set(k, v) },
+    });
+  });
+}
+
+check(
+  "All cases have reachable best offers",
+  `
+  cases.forEach((d,j)=>{start(j);
+  reply(0);
+  assert.ok(price<=ceiling);
+  extra=true;
+  send();
+  assert.equal(last.net,[50200,15800,24500][j]);
+  review();
+  assert.match(root.innerHTML,/Compare outcomes/)})
+`,
+);
+
+check(
+  "Early acceptance records the opening price",
+  `
+  start(0);
+  reply(2);
+  assert.equal(last.net,48000)
+`,
+);
+
+check(
+  "Two declines preserve the fallback",
+  `
+  start(2);
+  reply(0);
+  price=30000;
+  send();
+  assert.equal(turn,2);
+  send();
+  assert.equal(last.net,22500)
+`,
+);
+
+check(
+  "Conceding limits the next offer",
+  `
+  start(1);
+  reply(1);
+  assert.equal(ceiling,16000);
+  extra=true;
+  send();
+  assert.equal(last.net,14800)
+`,
+);
+
+check(
+  "Walking away preserves a previous best",
+  `
+  start(0);
+  reply(0);
+  extra=true;
+  send();
+  start(0);
+  reply(3);
+  assert.equal(results[0],50200)
+`,
+);
+
+check(
+  "Challenge mode withholds the suggested amount",
+  `
+  coaching=false
+  start(0)
+  reply(0)
+  assert.equal(price,60000)
+  price=52000
+  extra=true
+  send()
+  assert.equal(last.net,50200)
+`,
+);

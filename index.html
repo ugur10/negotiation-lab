@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f7f6f3" />
+    <title>Negotiation Lab</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f7f6f3;
+        font:
+          16px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          system-ui,
+          sans-serif;
+        color: #19191b;
+        font-variant-numeric: tabular-nums;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      blockquote,
+      figure {
+        margin: 0;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        transition:
+          transform 0.22s,
+          opacity 0.2s,
+          background 0.2s;
+      }
+      button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      button:hover:not(:disabled) {
+        opacity: 0.82;
+      }
+      button:active:not(:disabled) {
+        transform: scale(0.98);
+      }
+      button,
+      a,
+      input,
+      select {
+        touch-action: manipulation;
+      }
+      :focus-visible {
+        outline: 3px solid #467aff;
+        outline-offset: 4px;
+      }
+      button,
+      a {
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.06;
+        letter-spacing: -0.045em;
+      }
+      small {
+        font-size: 13px;
+      }
+      .enter {
+        animation: in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      @keyframes in {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      nav,
+      main {
+        width: min(1120px, 89%);
+        margin: auto;
+      }
+      nav,
+      .case,
+      .hero,
+      .actions,
+      .person,
+      .extra {
+        display: flex;
+        align-items: center;
+      }
+      nav {
+        height: 86px;
+        justify-content: space-between;
+        font-size: 14px;
+      }
+      .logo {
+        font-size: 19px;
+        font-weight: 680;
+        letter-spacing: -0.7px;
+        display: flex;
+        gap: 9px;
+        align-items: center;
+      }
+      .logo b {
+        color: #5543dc;
+        font-size: 29px;
+        transform: rotate(-25deg);
+      }
+      .hero {
+        min-height: 510px;
+        padding: 36px 0 64px;
+      }
+      .hero > div {
+        width: 55%;
+      }
+      .art {
+        width: 47%;
+        margin-right: -2%;
+      }
+      h1,
+      h2 {
+        font-size: clamp(40px, 5.8vw, 78px);
+        letter-spacing: -0.068em;
+        line-height: 1.01;
+        font-weight: 660;
+      }
+      em {
+        font:
+          italic 1.05em/1 Georgia,
+          serif;
+        color: #5342cf;
+        letter-spacing: -0.055em;
+      }
+      p {
+        font-size: 18px;
+        color: #57565d;
+        margin: 20px 0;
+        max-width: 420px;
+      }
+      .go {
+        border-radius: 99px;
+        background: #211f26;
+        color: white;
+        padding: 15px 25px;
+        font-weight: 550;
+      }
+      .go span {
+        margin-left: 20px;
+      }
+      .hero .go {
+        margin-top: 10px;
+      }
+      .kicker {
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #67646c;
+        font-weight: 600;
+        padding: 18px 0;
+      }
+      .case {
+        width: 100%;
+        gap: 4%;
+        border-top: 1px solid #dedce1;
+        padding: 22px 0;
+        text-align: left;
+      }
+      .case strong {
+        font-size: 22px;
+        letter-spacing: -0.7px;
+        font-weight: 580;
+        flex: 1;
+      }
+      .case span {
+        width: 21%;
+        color: #62606a;
+      }
+      .case span:last-child {
+        text-align: right;
+        width: 90px;
+        color: #5443ce;
+      }
+      .case:hover strong {
+        color: #5443ce;
+      }
+      main {
+        padding-bottom: 55px;
+      }
+      .room {
+        display: grid;
+        grid-template-columns: 34% 1fr;
+        gap: 8%;
+        padding-top: 48px;
+      }
+      .room h1 {
+        font-size: 48px;
+        margin: 34px 0 20px;
+      }
+      .talk {
+        border-radius: 32px;
+        background: white;
+        padding: clamp(22px, 4vw, 56px);
+        box-shadow: 0 12px 48px #36204708;
+      }
+      .talk p {
+        max-width: none;
+        font-size: 16px;
+      }
+      .talk h2 {
+        font-size: 39px;
+      }
+      .person {
+        gap: 12px;
+        font-weight: 600;
+      }
+      .person b {
+        display: grid;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        color: white;
+      }
+      .person small {
+        display: block;
+        font-weight: 400;
+        color: #696873;
+      }
+      blockquote {
+        font:
+          normal clamp(24px, 2.4vw, 33px)/1.27 Georgia,
+          serif;
+        letter-spacing: -0.6px;
+        margin: 26px 0 12px;
+      }
+      .option {
+        display: block;
+        width: 100%;
+        padding: 15px 18px;
+        border-radius: 16px;
+        text-align: left;
+        background: #f4f3f8;
+        margin-bottom: 9px;
+      }
+      .option:hover {
+        background: #e7e3ff;
+        color: #30249b;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        line-height: 2.2;
+        border-top: 1px solid #dedce1;
+        padding-top: 12px;
+      }
+      dd {
+        font-weight: 650;
+      }
+      .range strong {
+        float: right;
+      }
+      .range input {
+        width: 100%;
+        margin: 24px 0;
+      }
+      .extra {
+        gap: 8px;
+      }
+      .extra input {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+      }
+      input {
+        accent-color: #5543dc;
+      }
+      .actions {
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-top: 24px;
+      }
+      @media (max-width: 740px) {
+        nav {
+          height: 66px;
+          font-size: 12px;
+        }
+        .logo {
+          font-size: 16px;
+        }
+        .hero {
+          flex-direction: column-reverse;
+          align-items: start;
+          padding: 0 0 26px;
+          min-height: 0;
+        }
+        .hero > div {
+          width: 100%;
+        }
+        .art {
+          align-self: center;
+          width: 70%;
+          max-height: 225px;
+        }
+        .hero h1 {
+          font-size: clamp(39px, 10.9vw, 64px);
+        }
+        p {
+          font-size: 16px;
+          margin: 14px 0;
+        }
+        .case span:nth-child(3) {
+          display: none;
+        }
+        .case strong {
+          font-size: 18px;
+        }
+        .case span:last-child {
+          width: auto;
+        }
+        .room {
+          display: block;
+          padding: 15px 0 40px;
+        }
+        .room h1 {
+          margin: 15px 0;
+          font-size: 34px;
+        }
+        aside dl {
+          font-size: 14px;
+          line-height: 1.55;
+        }
+        .talk {
+          border-radius: 20px;
+        }
+        .actions {
+          gap: 14px;
+        }
+        .go {
+          padding: 13px 19px;
+        }
+      }
+      button {
+        min-height: 40px;
+      }
+      dialog {
+        max-width: min(92%, 550px);
+      }
+      @media (max-width: 500px) {
+        html {
+          overflow-wrap: break-word;
+        }
+      }
+      .score,
+      .comparison {
+        padding: 16px;
+        background: #f6f5ff;
+        margin: 14px 0;
+        border-radius: 14px;
+        font-size: 15px;
+      }
+      .comparison span {
+        float: right;
+      }
+      meter {
+        width: 100%;
+        display: block;
+        height: 18px;
+        margin: 6px 0;
+      }
+      meter::-webkit-meter-optimum-value {
+        background: #5543dc;
+      }
+      .case span {
+        width: 30%;
+      }
+      .case small {
+        font: italic 22px Georgia;
+      }
+      .hero {
+        min-height: 0;
+        padding: 32px 0;
+      }
+      .go:hover {
+        background: #4937cc;
+      }
+      .hero .art {
+        filter: drop-shadow(0 18px 18px #3e21531a);
+      }
+      .case:hover {
+        background: #efedf8;
+      }
+      .case {
+        transition: padding 0.25s;
+      }
+      .case:hover {
+        padding-inline: 10px;
+      }
+      .room > * {
+        min-width: 0;
+      }
+      .range {
+        flex-wrap: wrap;
+      }
+      nav {
+        border-bottom: 1px solid #19191b15;
+      }
+      @media (max-width: 740px) {
+        .hero {
+          padding-top: 8px;
+        }
+        .case span:last-child {
+          width: 80px;
+        }
+        .case strong {
+          font-size: 16px;
+        }
+        .comparison span {
+          float: none;
+          display: block;
+        }
+        .talk h2 {
+          font-size: 32px;
+        }
+      }
+      .modes {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+      .segment {
+        background: #eae8e5;
+        padding: 3px;
+        border-radius: 22px;
+      }
+      .segment button {
+        font-size: 14px;
+        padding: 4px 16px;
+        min-height: 34px;
+        border-radius: 20px;
+      }
+      .segment [aria-pressed="true"] {
+        background: white;
+        box-shadow: 0 1px 3px #201b371f;
+      }
+      .go {
+        background: #392abb;
+      }
+      .go span {
+        display: inline-block;
+        transition: transform 0.3s;
+      }
+      .go:hover span {
+        transform: translate(3px, -3px);
+      }
+      @media (max-width: 550px) {
+        .modes {
+          align-items: start;
+          flex-direction: column;
+          margin: 0 0 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+      "use strict";
+      const root = document.querySelector("#app");
+      function show(markup) {
+        root.innerHTML = markup;
+        window.scrollTo(0, 0);
+        const h = root.querySelector("h1");
+        if (h) {
+          h.tabIndex = -1;
+          h.focus({ preventScroll: true });
+          h.style.outline = "none";
+        }
+      }
+      function loadData(key, fallback) {
+        try {
+          return JSON.parse(localStorage.getItem(key)) ?? fallback;
+        } catch {
+          return fallback;
+        }
+      }
+      function saveData(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch {}
+      }
+
+      const cases = [
+        {
+          title: "The last 20%.",
+          kind: "Sales",
+          who: "Maya Chen",
+          role: "Procurement lead",
+          item: "Annual software contract",
+          base: 60000,
+          min: 42000,
+          limit: 48000,
+          floor: 50000,
+          trade: 4000,
+          step: 1000,
+          ask: "We like the platform. Cut the price by 20% and I can sign today.",
+          why: "Finance capped this year’s spend. I can go to $52,000 if we include onboarding.",
+          need: "Include onboarding",
+          cost: 1800,
+          context:
+            "You sell a workflow platform. A separate buyer is ready to pay $50,000. Count the cost of every extra.",
+          discover: "Is it the annual budget, or the cost of getting started?",
+          offer: "Then I can move the budget to include setup. What’s your best package?",
+          color: "#5543dc",
+        },
+        {
+          title: "A little more.",
+          kind: "Creative services",
+          who: "Eli Walker",
+          role: "Creative director",
+          item: "Campaign production",
+          base: 18000,
+          min: 10000,
+          limit: 14000,
+          floor: 14500,
+          trade: 3000,
+          step: 500,
+          ask: "Can we get the full campaign for $14,000? We’re stretched this quarter.",
+          why: "The board really cares about launch week. I can unlock $3,000 more if we get the first cut early.",
+          need: "Deliver the first cut early",
+          cost: 1200,
+          context:
+            "Your studio has another project worth $14,500. Early delivery means booking a freelance editor.",
+          discover: "Which part of the launch can’t slip?",
+          offer: "An early cut would make a difference. Can you price that in?",
+          color: "#b64026",
+        },
+        {
+          title: "A seat at the table.",
+          kind: "Partnerships",
+          who: "Sam Rivera",
+          role: "Partnerships director",
+          item: "Conference sponsorship",
+          base: 30000,
+          min: 16000,
+          limit: 21000,
+          floor: 22500,
+          trade: 6000,
+          step: 500,
+          ask: "Your audience fits. We can put $21,000 toward the sponsorship.",
+          why: "Our team needs actual conversations with buyers. I can use our events budget for a hosted roundtable, up to $27,000 total.",
+          need: "Host a buyer roundtable",
+          cost: 2500,
+          context:
+            "Another sponsor has offered $22,500. A private roundtable needs its own room and moderator.",
+          discover: "How will you decide whether the sponsorship worked?",
+          offer: "Let’s talk about a package with a buyer roundtable.",
+          color: "#146e65",
+        },
+      ];
+      const usd = (n) => "$" + n.toLocaleString("en-US");
+      let coaching = true;
+      let i = 0,
+        c,
+        reason,
+        price,
+        extra,
+        turn,
+        ceiling,
+        trail;
+      const results = loadData("negotiation-v1", {});
+      const art = `<svg class="art" viewBox="0 0 540 420" aria-hidden="true">
+<defs>
+<radialGradient id="blue" cx=".28" cy=".14" r=".87"><stop stop-color="#d7d8ff"/><stop offset=".4" stop-color="#938dff"/><stop offset=".82" stop-color="#5540e5"/><stop offset="1" stop-color="#3324b0"/></radialGradient>
+<radialGradient id="coral" cx=".37" cy=".12" r=".89"><stop stop-color="#ffefcb"/><stop offset=".51" stop-color="#ffbb8a"/><stop offset=".87" stop-color="#fa7952"/><stop offset="1" stop-color="#da553d"/></radialGradient>
+<filter id="blur" x="-60%" y="-60%" width="220%" height="240%"><feGaussianBlur stdDeviation="13"/></filter>
+</defs>
+<ellipse cx="277" cy="371" rx="155" ry="10" fill="#4c3e91" opacity=".24" filter="url(#blur)"/>
+<g transform="rotate(-9 211 154)"><path fill="url(#blue)" d="M169 40H270A103 103 0 0 1 270 246H174Q130 282 82 279Q110 255 110 226A103 103 0 0 1 169 40"/>
+<path d="M85 112Q117 42 204 51" fill="none" stroke="white" stroke-width="5" opacity=".36" stroke-linecap="round"/>
+<g fill="#fff" opacity=".94"><circle cx="159" cy="140" r="15"/><circle cx="216" cy="140" r="15"/><circle cx="273" cy="140" r="15"/></g></g>
+<g transform="rotate(8 365 265)"><path d="M281 176H379A84 84 0 0 1 431 326Q435 345 459 363Q412 363 386 344H281A84 84 0 0 1 281 176" fill="url(#coral)"/>
+<path d="M219 228Q239 185 296 185" fill="none" stroke="white" stroke-width="4" opacity=".46" stroke-linecap="round"/>
+<g fill="#fff9ee"><circle cx="282" cy="260" r="12"/><circle cx="330" cy="260" r="12"/><circle cx="378" cy="260" r="12"/></g></g></svg>`;
+      const nav = () =>
+        `<nav><button onclick="home()" class="logo"><b>◒</b> Negotiation Lab</button><button onclick="home()">${Object.keys(results).length} of 3 practiced</button></nav>`;
+      function home() {
+        show(
+          nav() +
+            `<main class="enter"><section class="hero"><div><h1>Find the words.<br><em>Keep the deal.</em></h1><p>Negotiate a contract, a deadline or a sponsorship. ${coaching ? "See what each concession costs." : "Work out the margin yourself. Feedback comes at the end."}</p><button class="go" onclick="start(${Math.max(
+              0,
+              cases.findIndex((_, j) => !results[j]),
+            )})">Start practicing <span>↗</span></button></div>${art}</section>
+ <div class="modes"><div class="kicker">Choose a conversation</div><div class="segment"><button aria-pressed="${coaching}" onclick="coaching=true;home()">Guided</button><button aria-pressed="${!coaching}" onclick="coaching=false;home()">Challenge</button></div></div>${cases.map((d, j) => `<button class="case" onclick="start(${j})"><small style="color:${d.color}">0${j + 1}</small><strong>${d.title}</strong><span>${d.item}</span><span>${results[j] ? usd(+results[j]) : "Begin"} ↗</span></button>`).join("")}</main>`,
+        );
+      }
+      function start(j) {
+        i = j;
+        c = cases[i];
+        turn = 0;
+        price = c.base;
+        extra = false;
+        ceiling = c.base;
+        reason = "";
+        trail = [];
+        opening();
+      }
+      function frame(content) {
+        show(
+          nav() +
+            `<main class="room enter"><aside><button onclick="home()">← All cases</button><h1>${c.title}</h1><p>${c.context}</p><dl><dt>Asking price</dt><dd>${usd(c.base)}</dd><dt>Alternative</dt><dd>${usd(c.floor)}</dd></dl></aside><section class="talk">${content}</section></main>`,
+        );
+      }
+      const person = () =>
+        `<div class="person"><b style="background:${c.color}">${c.who
+          .split(" ")
+          .map((x) => x[0])
+          .join("")}</b><div>${c.who}<small>${c.role}</small></div></div>`;
+      function opening() {
+        const offset = Math.floor(Math.random() * 4);
+        frame(
+          person() +
+            `<blockquote>“${c.ask}”</blockquote><div class="kicker">Your reply</div>` +
+            [
+              c.discover,
+              "We could meet halfway. How does " + usd((c.base + c.limit) / 2) + " sound?",
+              "Deal. I can agree to " + usd(c.limit) + ".",
+              "I’ll take the other offer.",
+            ]
+              .map((s, j) => ({ s, j }))
+              .sort((a, b) => (coaching ? a.j - b.j : ((a.j + offset) % 4) - ((b.j + offset) % 4)))
+              .map(({ s, j }) => `<button class="option" onclick="reply(${j})">${s}</button>`)
+              .join(""),
+        );
+      }
+      function reply(j) {
+        if (j === 2)
+          return finish(
+            c.limit,
+            0,
+            "You accepted the opening price without testing the constraint.",
+          );
+        if (j === 3)
+          return finish(
+            null,
+            0,
+            "You protected your alternative before exploring the buyer’s priorities.",
+          );
+        if (j === 0) {
+          reason = c.why;
+          trail.push("You asked about the constraint before discussing price.");
+        } else {
+          ceiling = (c.base + c.limit) / 2;
+          trail.push("Your first concession put a ceiling on your price.");
+        }
+        price = reason && coaching ? c.limit + c.trade : ceiling;
+        turn = 1;
+        counter(reason || "That’s closer, but I need a reason to increase our budget.");
+      }
+      function counter(msg) {
+        frame(
+          person() +
+            `<blockquote>“${msg}”</blockquote><div class="kicker">Offer ${turn} of 2</div>
+ <label class="range">Your price <strong id="quote">${usd(price)}</strong><input type="range" min="${c.min}" max="${ceiling}" step="${c.step / 2}" value="${price}" oninput="price=+this.value;update()"></label>
+ <label class="extra"><input type="checkbox" ${extra ? "checked" : ""} onchange="extra=this.checked;update()">${c.need} · ${usd(c.cost)} cost</label>
+ <p id="net"></p><div class="actions"><button class="go" onclick="send()">Send offer →</button><button onclick="finish(null,0,'You chose the backup offer.')">Walk away</button></div>`,
+        );
+        update();
+      }
+      function update() {
+        document.querySelector("#quote").textContent = usd(price);
+        if (!coaching) return;
+        const gap = price - (extra ? c.cost : 0) - c.floor;
+        document.querySelector("#net").textContent =
+          `${usd(Math.abs(gap))} ${gap < 0 ? "below" : gap ? "above" : "off"} your alternative after costs.`;
+      }
+      function send() {
+        const max = c.limit + (extra ? c.trade : 0);
+        trail.push(
+          `${usd(price)} ${extra ? "with" : "without"} the extra. ${price <= max ? "Accepted." : "Declined."}`,
+        );
+        if (price <= max)
+          return finish(price, extra ? c.cost : 0, "The buyer accepted your terms.");
+        if (turn === 2)
+          return finish(
+            null,
+            0,
+            "The buyer declined your final offer. Your alternative is still available.",
+          );
+        turn++;
+        ceiling = price;
+        counter(extra ? `With that included, ${usd(max)} is my absolute limit.` : c.why);
+      }
+      let last;
+      function finish(value, cost, msg) {
+        const net = value === null ? c.floor : value - cost;
+        const best = Math.max(c.floor, c.limit, c.limit + c.trade - c.cost);
+        results[i] = Math.max(results[i] || 0, net);
+        saveData("negotiation-v1", results);
+        last = { net, best, value, cost, msg };
+        frame(`<div class="kicker">Debrief</div><h2>${net === best ? "You found the best terms." : net < c.floor ? "A costly yes." : value === null ? "You kept your fallback." : "A deal, with room to move."}</h2>
+ <p>${msg}</p><dl><dt>${value === null ? "Alternative" : "After costs"}</dt><dd>${usd(net)}</dd><dt>Best available</dt><dd>${usd(best)}</dd></dl>
+ <section class="score"><strong>${best === net ? "Full value captured" : usd(best - net) + " left on the table"}</strong><meter min="${Math.min(c.min, net)}" max="${best}" value="${net}" aria-label="Net value"></meter>${value === null ? "Backup offer" : usd(value) + " less " + usd(cost) + " in extras"}</section>${trail.map((s) => `<p>${s}</p>`).join("")}<p><strong>Try this line</strong><br>“If we ${c.need.toLowerCase()}, could you approve ${usd(c.limit + c.trade)}?”</p>
+ <p>The extra costs ${usd(c.cost)} and unlocks ${usd(c.trade)} in budget. That leaves ${usd(best - c.floor)} more than the alternative.</p>
+ <div class="actions"><button class="go" onclick="${i < 2 ? "start(" + (i + 1) + ")" : "home()"}">${i < 2 ? "Next case" : "All cases"} →</button><button onclick="start(${i})">Try again</button><button onclick="review()">Review choices</button></div>`);
+      }
+      function review() {
+        const rows = [
+          ["Accept immediately", c.limit],
+          ["Take the alternative", c.floor],
+          ["Trade for more budget", c.limit + c.trade - c.cost],
+        ];
+        frame(`<div class="kicker">Compare outcomes</div><h2>What changed?</h2>
+ <p>Your result was ${usd(last.net)}. Here’s how the other choices compare after costs.</p>
+ ${rows.map(([label, n]) => `<div class="comparison"><strong>${label}</strong><span>${usd(n)}</span><meter min="${c.min}" max="${last.best}" value="${n}" aria-label="${label}"></meter></div>`).join("")}
+ <p>${c.who} could approve more. Ask “${c.discover}” before naming a lower price.</p>
+ <div class="actions"><button class="go" onclick="start(${i})">Practice again</button><button onclick="finish(last.value,last.cost,last.msg)">Back to debrief</button></div>`);
+      }
+      home();
+    </script>
+  </body>
+</html>

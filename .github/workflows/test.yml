@@ -1,0 +1,42 @@
+name: Test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test
+      - run: npm install --no-save --package-lock=false playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: node capture.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: docs/*.png
+  preview:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: screenshots
+          path: docs
+      - run: |
+          test -s docs/home-1440.png
+          test -s docs/detail-1440.png
+          if ! grep -q 'docs/home-1440.png' README.md; then
+            sed -i '/^## Local use/i ![Desktop preview](docs/home-1440.png)\n\n[Mobile view](docs/home-390.png) · [In use](docs/detail-1440.png)\n' README.md
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md docs/*.png
+          git diff --cached --quiet || (git commit -m "Refresh browser screenshots" && git push)
