@@ -6,6 +6,10 @@ Choose **Guided** to see the margin on each offer. **Challenge** shuffles the re
 
 [Open live demo](https://ugur10.github.io/negotiation-lab/)
 
+![Desktop preview](docs/home-1440.png)
+
+[Mobile view](docs/home-390.png) · [In use](docs/detail-1440.png)
+
 ## Local use
 
 Open `index.html` in a browser. No build or account required.
