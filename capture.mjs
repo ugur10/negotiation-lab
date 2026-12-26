@@ -16,6 +16,7 @@ try {
     await page.route("https://preview.test/**", (route) =>
       route.fulfill({ contentType: "text/html; charset=utf-8", body: html }),
     );
+    await page.route("**/portraits.jpg", route => route.fulfill({path:"portraits.jpg",contentType:"image/jpeg"}));
     await page.goto("https://preview.test/negotiation-lab/");
     const capture = async (name) => {
       assert.deepEqual(errors, []);
@@ -23,6 +24,7 @@ try {
       await page.screenshot({ path: "docs/" + name + "-" + width + ".png", fullPage: true });
     };
     await page.locator("h1").waitFor();
+    await page.evaluate(async () => { const img = new Image(); img.src = "portraits.jpg"; await img.decode(); });
     await capture("home");
     await page.locator(".case").first().click();
     await page.locator(".option").first().click();
