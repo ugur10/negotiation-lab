@@ -19,7 +19,13 @@ jobs:
       - name: Verify project
         run: |
           test -s index.html
-          node --test
+          set -o pipefail
+          node --test --test-reporter=tap | tee "$RUNNER_TEMP/results.tap"
+          grep -Eq '^# pass [1-9][0-9]*      - name: Record evidence
+        if: always()
+        run: |
+          printf '### Verification · %s\nAutomated result: %s. See step logs for evidence.\n\nIndependent review, manual checks and rollback require separate confirmation.\n' "$GITHUB_SHA" "${{ job.status }}" >> "$GITHUB_STEP_SUMMARY"
+ "$RUNNER_TEMP/results.tap"
       - name: Record evidence
         if: always()
         run: |
