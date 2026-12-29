@@ -1,17 +1,18 @@
 # Negotiation Lab
 
-Practice three business negotiations. Trade scope for budget, protect your fallback and compare the deal you made with the best available terms.
+Practice negotiating a software contract, a campaign budget or a conference sponsorship.
 
-Choose **Guided** to see the margin on each offer. **Challenge** shuffles the replies and saves feedback for the debrief.
+**[Start a negotiation →](https://ugur10.github.io/negotiation-lab/)** · [Mobile](docs/home-390.png)
 
-[Open live demo](https://ugur10.github.io/negotiation-lab/)
+[![Three illustrated negotiation scenarios with guided and challenge modes](docs/home-1440.png)](https://ugur10.github.io/negotiation-lab/)
 
-![Desktop preview](docs/home-1440.png)
+Start with **Guided** to see the margin on each offer. Replay in **Challenge** and see how your deal compares with the best available terms.
 
-[Mobile view](docs/home-390.png) · [In use](docs/detail-1440.png)
+<details>
+<summary>Run locally</summary>
 
-## Local use
+Open `index.html` in a browser. No installation required.
 
-Open `index.html` in a browser. No build or account required.
+Run `node --test` with Node.js 22+. To refresh the screenshots, install Playwright with `npm install --no-save --package-lock=false playwright@1.56.1`, then run `npx playwright install chromium` and `node capture.mjs`.
 
-Run `node --test` with Node.js 22 or later. For browser checks and screenshots, install Playwright with `npm install --no-save --package-lock=false playwright@1.56.1`, then run `npx playwright install chromium` and `node capture.mjs`.
+</details>
