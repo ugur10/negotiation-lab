@@ -266,6 +266,24 @@ aside p,dl{font-size:14px}dl{margin:12px 0 0;padding:10px 0;gap:4px}
  @keyframes stamp{from{rotate:-6deg;scale:1.16;opacity:0}}
  @keyframes extend{from{scale:0 1}}
 }
+
+.range{display:block;font-weight:650}
+#quote{font-variant-numeric:tabular-nums}
+.range input[type=range]{display:block;margin:5px 0 0;height:34px;padding:0;border:none;width:100%}
+.threshold{position:relative;display:block;margin:0 0 16px;color:#66503d;font-size:13px;font-weight:500}
+.threshold b{color:#312523}
+.threshold i{display:block;pointer-events:none;position:absolute;inset:0 9px}
+.threshold i:before{content:"";position:absolute;left:var(--mark);top:-13px;transform:translateX(-50%);border:6px solid transparent;border-bottom:8px solid #211f1b;border-top:0}
+.threshold:has(i):before{content:"";display:inline-block;margin-right:6px;border:5px solid transparent;border-bottom:7px solid #211f1b;border-top:0}
+#trade .strategy{margin-top:12px;padding:15px 18px 2px}
+#trade .balance{padding:6px 0 10px}
+#trade .balance span{font-size:21px}
+#trade .balance b{font-size:16px}
+#trade .balance .difference{margin:2px 0}
+#net{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.room:has(.range) .actions{margin-top:16px}
+.extra:has(:focus-visible){outline:2px solid #a5411c;outline-offset:3px}
+@media(min-width:761px){.talk:has(.range){margin-top:24px}.talk:has(.range) blockquote{font-size:clamp(30px,2.9vw,42px);margin:18px 0 24px}}
     </style>
   </head>
   <body>
@@ -477,11 +495,20 @@ aside p,dl{font-size:14px}dl{margin:12px 0 0;padding:10px 0;gap:4px}
           ${balance("Net offer",net,radius)}
         </section>`;
       }
+      // The price that would leave the seller exactly as well off as walking away.
+      function fallbackMark() {
+        if(!coaching) return "";
+        const required=c.floor+(extra?c.cost:0);
+        const pct=100*(required-c.min)/(ceiling-c.min);
+        return `<span class="threshold" style="--mark:${Math.min(100,pct)}%">
+          ${required<=ceiling?'<i aria-hidden="true"></i>':''}
+          Match alternative · <b>${usd(required)}</b>${required>ceiling?" (above your ceiling)":""}</span>`;
+      }
       function counter(msg) {
         frame(
           person() +
             `<blockquote>“${msg}”</blockquote><div class="kicker">Offer ${turn} of 2</div>
- <label class="range">Your price <strong id="quote">${usd(price)}</strong><input type="range" min="${c.min}" max="${ceiling}" step="${c.step / 2}" value="${price}" oninput="price=+this.value;update()"></label>
+ <label class="range">Your price <strong id="quote">${usd(price)}</strong><input type="range" min="${c.min}" max="${ceiling}" step="${c.step / 2}" value="${price}" oninput="price=+this.value;update()"></label><div id="limitPrice"></div>
  <label class="extra"><input type="checkbox" ${extra ? "checked" : ""} onchange="extra=this.checked;update()">${c.need} · ${usd(c.cost)} cost</label>
  <div id="trade"></div><p aria-live="polite" id="net"></p><div class="actions"><button class="go" onclick="send()">Send offer →</button><button onclick="finish(null,0,'You chose the backup offer.')">Walk away</button></div>`,
         );
@@ -493,6 +520,7 @@ aside p,dl{font-size:14px}dl{margin:12px 0 0;padding:10px 0;gap:4px}
         slider.style?.setProperty("--pct",100*(price-c.min)/(ceiling-c.min)+"%");
         slider.setAttribute?.("aria-valuetext",usd(price));
         if (!coaching) return;
+        document.querySelector("#limitPrice").innerHTML=fallbackMark();
         const scale=document.querySelector("#trade");
         const previous=scale.querySelector(".ruler i");
         const old=previous?.getBoundingClientRect().width;
