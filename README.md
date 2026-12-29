@@ -1,12 +1,12 @@
 # Negotiation Lab
 
-“We like the platform. Cut the price by 20% and I can sign today.”
+Maya can sign today if you include onboarding. How low can you go?
 
-**[Take a seat →](https://ugur10.github.io/negotiation-lab/)**　 · 　[Review a deal](docs/detail-1440.png)　 · 　[Mobile](docs/home-390.png)
+**[Take a seat →](https://ugur10.github.io/negotiation-lab/)** · [Deal review](docs/detail-1440.png) · [Mobile](docs/home-390.png)
 
-[![Three illustrated tickets for a software deal, a creative brief and a sponsorship](docs/home-1440.png)](https://ugur10.github.io/negotiation-lab/)
+[![Adding onboarding raises the minimum price to $51,800. Moving the offer across it reveals the cost of the concession.](docs/demo.gif)](https://ugur10.github.io/negotiation-lab/)
 
-Pick a reply with **1–4**. Make an offer, then see what each concession cost. Switch from Guided to Challenge to try again without the margin hints.
+Choose a reply with **1–4**. In Guided mode, the mark on the price slider shows where you break even against your next best offer. Switch to Challenge to negotiate without hints.
 
 <details>
 <summary>Run locally</summary>

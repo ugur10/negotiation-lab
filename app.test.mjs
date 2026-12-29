@@ -115,3 +115,14 @@ check("The guided offer chart accounts for extras without revealing answers in C
   coaching=false
   assert.equal(offerScale(),"")
 `)
+
+check("Guided price marker accounts for the cost and for a lower second-offer ceiling", `
+  coaching=true;start(0);reply(0)
+  assert.match(fallbackMark(),/50,000/)
+  extra=true
+  assert.match(fallbackMark(),/51,800/)
+  ceiling=51000
+  assert.match(fallbackMark(),/above your ceiling/)
+  coaching=false
+  assert.equal(fallbackMark(),"")
+`)
