@@ -102,3 +102,8 @@ check(
   assert.equal(last.net,50200)
 `,
 );
+check("Each reply advertises its displayed shortcut, including shuffled challenges", `
+  coaching=false
+  start(0)
+  for(let k=1;k<=4;k++) assert.ok(root.innerHTML.includes('aria-keyshortcuts="'+k+'"'))
+`)

@@ -17,6 +17,7 @@ try {
       route.fulfill({ contentType: "text/html; charset=utf-8", body: html }),
     );
     await page.route("**/portraits.jpg", route => route.fulfill({path:"portraits.jpg",contentType:"image/jpeg"}));
+    await page.route("**/type.css", r=>r.fulfill({path:"type.css",contentType:"text/css"}));
     await page.goto("https://preview.test/negotiation-lab/");
     const capture = async (name) => {
       assert.deepEqual(errors, []);
@@ -25,9 +26,16 @@ try {
     };
     await page.locator("h1").waitFor();
     await page.evaluate(async () => { const img = new Image(); img.src = "portraits.jpg"; await img.decode(); });
+    await page.evaluate(()=>document.fonts.ready);
     await capture("home");
     await page.locator(".case").first().click();
-    await page.locator(".option").first().click();
+    if (width === 1440) {
+      assert.equal(await page.locator(".replies").evaluate(el=>el===document.activeElement),true);
+      await page.locator("aside button").press("3");
+      assert.equal(await page.locator(".option").count(),4);
+      await page.locator(".option").first().press("1");
+    }
+    else await page.locator(".option").first().click();
     await page.getByRole("checkbox").check();
     await page.getByText("Send offer", { exact: false }).click();
     await page.getByText("Review choices").click();

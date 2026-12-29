@@ -1,12 +1,12 @@
 # Negotiation Lab
 
-Practice negotiating a software contract, a campaign budget or a conference sponsorship.
+“We like the platform. Cut the price by 20% and I can sign today.”
 
-**[Start a negotiation →](https://ugur10.github.io/negotiation-lab/)** · [Mobile](docs/home-390.png)
+**[Take a seat →](https://ugur10.github.io/negotiation-lab/)**　 · 　[Review a deal](docs/detail-1440.png)　 · 　[Mobile](docs/home-390.png)
 
-[![Three illustrated negotiation scenarios with guided and challenge modes](docs/home-1440.png)](https://ugur10.github.io/negotiation-lab/)
+[![Three illustrated tickets for a software deal, a creative brief and a sponsorship](docs/home-1440.png)](https://ugur10.github.io/negotiation-lab/)
 
-Start with **Guided** to see the margin on each offer. Replay in **Challenge** and see how your deal compares with the best available terms.
+Pick a reply with **1–4**. Make an offer, then see what each concession cost. Switch from Guided to Challenge to try again without the margin hints.
 
 <details>
 <summary>Run locally</summary>
