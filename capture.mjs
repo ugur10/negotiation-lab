@@ -37,6 +37,10 @@ try {
     }
     else await page.locator(".option").first().click();
     await page.getByRole("checkbox").check();
+    assert.match(await page.locator("#trade").innerText(), /50,200/);
+    await page.getByRole("slider").press("ArrowLeft");
+    assert.equal(await page.locator(".balance.behind b").innerText(),"−$300");
+    await page.getByRole("slider").press("ArrowRight");
     await page.getByText("Send offer", { exact: false }).click();
     await page.getByText("Review choices").click();
     await page.getByText("Your result was $50,200", { exact: false }).waitFor();
