@@ -29,7 +29,12 @@ try {
     await page.evaluate(()=>document.fonts.ready);
     await capture("home");
     await page.locator(".case").first().click();
-    if (width === 1440) await page.keyboard.press("1");
+    if (width === 1440) {
+      assert.equal(await page.locator(".replies").evaluate(el=>el===document.activeElement),true);
+      await page.locator("aside button").press("3");
+      assert.equal(await page.locator(".option").count(),4);
+      await page.locator(".option").first().press("1");
+    }
     else await page.locator(".option").first().click();
     await page.getByRole("checkbox").check();
     await page.getByText("Send offer", { exact: false }).click();

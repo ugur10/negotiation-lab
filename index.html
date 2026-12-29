@@ -375,7 +375,7 @@ aside p,dl{font-size:14px}dl{margin:12px 0 0;padding:10px 0;gap:4px}
         const offset = Math.floor(Math.random() * 4);
         frame(
           person() +
-            `<blockquote>“${c.ask}”</blockquote><div class="kicker">Choose your reply</div>` +
+            `<blockquote>“${c.ask}”</blockquote><div class="replies" role="group" tabindex="-1" aria-label="Choose your reply"><div class="kicker">Choose your reply</div>` +
             [
               c.discover,
               "We could meet halfway. How does " + usd((c.base + c.limit) / 2) + " sound?",
@@ -385,8 +385,9 @@ aside p,dl{font-size:14px}dl{margin:12px 0 0;padding:10px 0;gap:4px}
               .map((s, j) => ({ s, j }))
               .sort((a, b) => (coaching ? a.j - b.j : ((a.j + offset) % 4) - ((b.j + offset) % 4)))
               .map(({ s, j }, slot) => `<button class="option" aria-keyshortcuts="${slot+1}" onclick="reply(${j})">${s}</button>`)
-              .join(""),
+              .join("")+"</div>",
         );
+        document.querySelector(".replies")?.focus?.({preventScroll:true});
       }
       function reply(j) {
         if (j === 2)
@@ -473,7 +474,7 @@ aside p,dl{font-size:14px}dl{margin:12px 0 0;padding:10px 0;gap:4px}
       }
       document.onkeydown = event => {
         if (event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
-        if (/^[1-4]$/.test(event.key)) {
+        if (event.target.closest(".replies") && /^[1-4]$/.test(event.key)) {
           document.querySelector(`.option[aria-keyshortcuts="${event.key}"]`)?.click();
         }
       };
