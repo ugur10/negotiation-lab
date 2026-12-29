@@ -107,3 +107,11 @@ check("Each reply advertises its displayed shortcut, including shuffled challeng
   start(0)
   for(let k=1;k<=4;k++) assert.ok(root.innerHTML.includes('aria-keyshortcuts="'+k+'"'))
 `)
+
+check("The guided offer chart accounts for extras without revealing answers in Challenge",`
+  coaching=true;start(0);reply(0);price=52000;extra=true
+  assert.match(offerScale(),/50,200/)
+  assert.match(offerScale(),/50,000/)
+  coaching=false
+  assert.equal(offerScale(),"")
+`)

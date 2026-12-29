@@ -220,6 +220,52 @@ aside p,dl{font-size:14px}dl{margin:12px 0 0;padding:10px 0;gap:4px}
 .option,.actions button,.extra{font-size:14px}.option{padding:12px;gap:9px}
 }
 @media(max-width:360px){.progress i{display:none}.copy h2{font-size:31px}}
+    .head h1,.talk h2,blockquote{text-wrap:balance}
+.room.enter{animation:none}
+.range input{appearance:none;cursor:ew-resize;background:linear-gradient(to right,#d54720 var(--pct),#d0c6b7 0) left center/100% 6px no-repeat}
+.range input::-webkit-slider-thumb{appearance:none;width:18px;height:25px;background:#23211e;border:2px solid #fff2df;border-radius:5px;box-shadow:0 1px 3px #0004;transition:scale .2s}
+.range input:active::-webkit-slider-thumb{scale:1.18}
+.strategy{background:#ece5d4;border-radius:6px;margin-top:16px;padding:18px 21px 4px}
+.strategy small{font-size:11px;font-weight:750;color:#6e4d39}
+.balance{padding:13px 0;--accent:#056651;font-size:16px;font-variant-numeric:tabular-nums}
+.balance.behind{--accent:#ac3512}
+.balance+.balance{border-top:1px solid #ccc2ae}
+.balance>div{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.balance b{text-align:right;min-width:8ch;color:var(--accent)}
+.balance span{font-weight:700;letter-spacing:-.03em}
+.balance .difference{margin-top:7px;font-size:14px}
+.ruler{flex:1;position:relative;background:repeating-linear-gradient(90deg,#6349234d 0 1px,transparent 1px 5%) left center/100% 40% no-repeat,linear-gradient(#d2c6ab,#d2c6ab) left center/100% 1px no-repeat;height:21px}
+.ruler:after{content:"";position:absolute;inset:-2px auto -2px calc(50% - 1px);width:2px;background:#2f2c27}
+.ruler i{display:block;position:absolute;top:3px;bottom:3px;left:50%;width:var(--width);background:var(--accent);transform-origin:left center}
+.behind .ruler i{left:auto;right:50%;transform-origin:right center;background-image:repeating-linear-gradient(-48deg,#ffefdb6b 0 2px,transparent 2px 5px)}
+.chosen strong:after{content:"Net";display:inline-block;font:750 10px "Dm Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;border:1px solid;border-radius:4px;padding:2px 5px;margin-left:8px;vertical-align:middle}
+.talk #net{margin:9px 0;font-size:14px}
+.talk .strategy small{display:block}
+.case:hover .num,.case:focus-visible .num{color:white;text-shadow:0 1px 6px #371f16}
+@media(max-width:580px){.strategy{padding:14px 12px 1px}.balance{font-size:14px}.balance>div{gap:4px}.balance .difference{font-size:13px}.strategy small{font-size:10px}}
+@media(prefers-reduced-motion:no-preference){
+ .case{animation:deal .65s cubic-bezier(.14,.81,.24,1) backwards}
+ .case:first-child{--from:37%;--tilt:10deg}
+ .case:nth-child(2){animation-delay:.09s}
+ .case:last-child{--from:-37%;--tilt:-9deg;animation-delay:.18s}
+ .case footer b,.case .num,.option,.extra,.go{transition:color .22s,background .22s,transform .22s,box-shadow .22s}
+ .option:hover:before{background:#1f1e1b;color:#fff}
+ .talk blockquote,.talk h2,.talk .person,.head em{animation:answer .54s cubic-bezier(.2,.78,.19,1) backwards}
+ .talk .person{animation-duration:.32s}
+ .option{animation:replies .4s cubic-bezier(.2,.8,.22,1) backwards}
+ .option:nth-of-type(1){animation-delay:.1s}
+ .option:nth-of-type(2){animation-delay:.16s}
+ .option:nth-of-type(3){animation-delay:.22s}
+ .option:nth-of-type(4){animation-delay:.28s}
+ .talk .score{animation:stamp .46s .18s cubic-bezier(.2,.82,.18,1.26) backwards}
+ .recap .ruler i{animation:extend .6s cubic-bezier(.2,.75,.22,1) backwards}
+ .go:active,.case:active{scale:.985}
+ @keyframes deal{from{opacity:.1;translate:var(--from,0) 10%;rotate:var(--tilt,3deg)}}
+ @keyframes answer{from{opacity:.05;translate:0 12px;clip-path:inset(0 0 90%)}to{clip-path:inset(-8%)}}
+ @keyframes replies{from{opacity:0;translate:22px}}
+ @keyframes stamp{from{rotate:-6deg;scale:1.16;opacity:0}}
+ @keyframes extend{from{scale:0 1}}
+}
     </style>
   </head>
   <body>
@@ -413,22 +459,54 @@ aside p,dl{font-size:14px}dl{margin:12px 0 0;padding:10px 0;gap:4px}
         turn = 1;
         counter(reason || "That’s closer, but I need a reason to increase our budget.");
       }
+      function balance(label, net, radius, selected=false) {
+        const diff = net-c.floor;
+        const pct = 50*Math.abs(diff)/radius;
+        const delta = diff ? (diff<0?"−":"+")+usd(Math.abs(diff)) : "Even";
+        return `<div class="balance ${diff<0?"behind":"ahead"} ${selected?"chosen":""}">
+          <div><strong>${label}</strong><span>${usd(net)}</span></div>
+          <div class="difference"><div class="ruler" aria-hidden="true"><i style="--width:${pct}%"></i></div><b>${delta}</b></div>
+        </div>`;
+      }
+      function offerScale(){
+        if(!coaching) return "";
+        const net = price-(extra?c.cost:0);
+        const radius = Math.max(c.floor-c.min+c.cost,c.base-c.floor);
+        return `<section class="strategy">
+          <small>Against ${usd(c.floor)} alternative</small>
+          ${balance("Net offer",net,radius)}
+        </section>`;
+      }
       function counter(msg) {
         frame(
           person() +
             `<blockquote>“${msg}”</blockquote><div class="kicker">Offer ${turn} of 2</div>
  <label class="range">Your price <strong id="quote">${usd(price)}</strong><input type="range" min="${c.min}" max="${ceiling}" step="${c.step / 2}" value="${price}" oninput="price=+this.value;update()"></label>
  <label class="extra"><input type="checkbox" ${extra ? "checked" : ""} onchange="extra=this.checked;update()">${c.need} · ${usd(c.cost)} cost</label>
- <p aria-live="polite" id="net"></p><div class="actions"><button class="go" onclick="send()">Send offer →</button><button onclick="finish(null,0,'You chose the backup offer.')">Walk away</button></div>`,
+ <div id="trade"></div><p aria-live="polite" id="net"></p><div class="actions"><button class="go" onclick="send()">Send offer →</button><button onclick="finish(null,0,'You chose the backup offer.')">Walk away</button></div>`,
         );
         update();
       }
       function update() {
         document.querySelector("#quote").textContent = usd(price);
+        const slider=document.querySelector(".range input");
+        slider.style?.setProperty("--pct",100*(price-c.min)/(ceiling-c.min)+"%");
+        slider.setAttribute?.("aria-valuetext",usd(price));
         if (!coaching) return;
+        const scale=document.querySelector("#trade");
+        const previous=scale.querySelector(".ruler i");
+        const old=previous?.getBoundingClientRect().width;
+        const negative=previous?.closest(".behind");
+        scale.innerHTML=offerScale();
+        const bar=scale.querySelector(".ruler i");
+        if(bar && old!=null && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+          const swing=!!negative!==!!bar.closest(".behind");
+          bar.animate([{width:old+"px",transform:"scaleX("+(swing?-1:1)+")"},{width:bar.style.getPropertyValue("--width"),transform:"scaleX(1)"}],{duration:260,easing:"cubic-bezier(.17,.75,.32,1)"});
+        }
         const gap = price - (extra ? c.cost : 0) - c.floor;
         document.querySelector("#net").textContent =
-          `${usd(Math.abs(gap))} ${gap < 0 ? "below" : gap ? "above" : "off"} your alternative after costs.`;
+          gap===0 ? "This matches your alternative after costs." :
+          `${usd(Math.abs(gap))} ${gap < 0 ? "below" : "above"} your alternative after costs.`;
       }
       function send() {
         const max = c.limit + (extra ? c.trade : 0);
@@ -466,9 +544,12 @@ aside p,dl{font-size:14px}dl{margin:12px 0 0;padding:10px 0;gap:4px}
           ["Take the alternative", c.floor],
           ["Trade for more budget", c.limit + c.trade - c.cost],
         ];
+        rows.unshift(["Your result",last.net]);
+        const radius=Math.max(...rows.map(([,n])=>Math.abs(n-c.floor)),1);
         frame(`<div class="kicker">Compare outcomes</div><h2>What changed?</h2>
  <p>Your result was ${usd(last.net)}. Here’s how the other choices compare after costs.</p>
- ${rows.map(([label, n]) => `<div class="comparison"><strong>${label}</strong><span>${usd(n)}</span><meter min="${c.min}" max="${last.best}" value="${n}" aria-label="${label}"></meter></div>`).join("")}
+ <section class="strategy recap"><small>Difference from ${usd(c.floor)} alternative</small>
+ ${rows.map(([label,n],j)=>balance(label,n,radius,j===0)).join("")}</section>
  <p>${c.who} could approve more. Ask “${c.discover}” before naming a lower price.</p>
  <div class="actions"><button class="go" onclick="start(${i})">Practice again</button><button onclick="finish(last.value,last.cost,last.msg)">Back to debrief</button></div>`);
       }
