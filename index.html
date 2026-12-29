@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#f7f6f3" />
     <title>Negotiation Lab</title>
+    <link rel="stylesheet" href="type.css">
     <style>
       * {
         box-sizing: border-box;
@@ -133,390 +134,92 @@
           padding-bottom: 35px;
         }
       }
-      body {
-        color: #20211c;
-        background: #f8f6ef;
-      }
-      nav {
-        border-bottom: 1px solid #cac8bd;
-      }
-      .logo,
-      .progress,
-      .person,
-      .segment,
-      .actions,
-      .head,
-      .extra {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-      .logo {
-        font-size: 21px;
-        letter-spacing: -0.055em;
-        font-weight: bold;
-      }
-      .logo svg {
-        width: 34px;
-      }
-      .progress {
-        font-size: 14px;
-        gap: 4px;
-      }
-      .progress i {
-        width: 19px;
-        height: 6px;
-        background: #d7d5cd;
-      }
-      .progress i:last-child,
-      .progress i:last-of-type {
-        margin-right: 8px;
-      }
-      .progress .done {
-        background: #227358;
-      }
-      .head {
-        justify-content: space-between;
-        margin: clamp(32px, 5vw, 72px) 0 38px;
-        align-items: end;
-      }
-      h1,
-      h2,
-      blockquote,
-      .case p {
-        font-family: Georgia, "Times New Roman", serif;
-        font-weight: 400;
-      }
-      .head h1 {
-        font-size: clamp(48px, 6vw, 88px);
-        letter-spacing: -0.068em;
-      }
-      .head p {
-        font-size: 18px;
-        margin-top: 10px;
-        color: #56574e;
-      }
-      .modes {
-        text-align: right;
-        font-size: 13px;
-        color: #5d5b52;
-      }
-      .segment {
-        padding: 4px;
-        background: #e9e6dd;
-        border-radius: 9px;
-        gap: 2px;
-        margin: 0 0 9px auto;
-        width: max-content;
-      }
-      .segment button {
-        font-size: 15px;
-        font-weight: 600;
-        padding: 0 20px;
-        min-height: 38px;
-        border-radius: 6px;
-      }
-      .segment [aria-pressed="true"] {
-        background: #21221e;
-        color: white;
-      }
-      .library {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 2.3%;
-      }
-      .case {
-        display: flex;
-        flex-direction: column;
-        text-align: left;
-        min-width: 0;
-      }
-      .print {
-        position: relative;
-        width: 100%;
-        overflow: hidden;
-        aspect-ratio: 1.23;
-        background: #ded7c8;
-        border-radius: 5px;
-      }
-      .portrait {
-        width: 100%;
-        height: 100%;
-        background: url(portraits.jpg) 0 40% / 300% auto no-repeat;
-        transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-      }
-      .face1 {
-        background-position: 50% 40%;
-      }
-      .face2 {
-        background-position: 100% 40%;
-      }
-      .case:hover .portrait {
-        transform: scale(1.045);
-      }
-      .num {
-        position: absolute;
-        top: 14px;
-        left: 16px;
-        font: italic 23px Georgia;
-        color: #191a17;
-      }
-      .copy {
-        display: flex;
-        flex-direction: column;
-        flex: 1;
-        width: 100%;
-        padding-top: 21px;
-      }
-      .copy small {
-        font-size: 11px;
-        color: #625f55;
-      }
-      .copy h2 {
-        font-size: clamp(24px, 2.35vw, 34px);
-        margin: 7px 0 14px;
-      }
-      .case p {
-        font-size: 19px;
-        line-height: 1.38;
-        color: #494940;
-        margin-bottom: 22px;
-      }
-      .case footer {
-        border-top: 1px solid #c7c5b9;
-        padding: 14px 0;
-        margin-top: auto;
-        font-size: 15px;
-      }
-      .case b {
-        color: #b3371f;
-      }
-      .case:hover b {
-        text-decoration: underline;
-        text-underline-offset: 4px;
-      }
-      .room {
-        display: grid;
-        grid-template-columns: 31% 1fr;
-        gap: 9%;
-        padding-top: 55px;
-      }
-      .room > * {
-        min-width: 0;
-      }
-      aside button {
-        display: block;
-        margin-bottom: 44px;
-      }
-      aside h1 {
-        font-size: 46px;
-        margin: 14px 0 20px;
-      }
-      .room p {
-        margin: 16px 0;
-        color: #535349;
-      }
-      .room dl {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        border-block: 1px solid #d4d1c6;
-        padding: 15px 0;
-        line-height: 2;
-      }
-      .room dd {
-        font-weight: bold;
-      }
-      .person .portrait {
-        width: 72px;
-        height: 72px;
-        border-radius: 50%;
-        background-size: 310% auto;
-      }
-      .person {
-        font-size: 15px;
-        gap: 16px;
-      }
-      .person b {
-        font-size: 20px;
-      }
-      .talk h2,
-      blockquote {
-        font-size: clamp(28px, 2.65vw, 40px);
-        line-height: 1.19;
-        letter-spacing: -0.03em;
-        margin: 22px 0 28px;
-      }
-      .kicker,
-      aside small {
-        color: #ab321b;
-      }
-      .kicker {
-        margin-bottom: 14px;
-      }
-      .option {
-        width: 100%;
-        border-top: 1px solid #cdcac1;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 20px;
-        padding: 19px 8px;
-        text-align: left;
-        font-size: 18px;
-      }
-      .option:after {
-        content: "↗";
-      }
-      .option:hover {
-        background: #ece9dd;
-        color: #9d321b;
-      }
-      .range strong,
-      .comparison span {
-        float: right;
-      }
-      .extra input {
-        width: 22px;
-        height: 22px;
-        flex-shrink: 0;
-      }
-      input {
-        accent-color: #ad3920;
-      }
-      .actions {
-        gap: 24px;
-        flex-wrap: wrap;
-        margin-top: 28px;
-      }
-      .go {
-        color: white;
-        background: #20211c;
-        border-radius: 6px;
-        padding: 13px 22px;
-      }
-      .go:hover {
-        background: #ad3920;
-      }
-      .score,
-      .comparison {
-        padding: 16px;
-        background: #ebe9df;
-        margin-bottom: 14px;
-      }
-      meter {
-        display: block;
-        width: 100%;
-        margin: 8px 0;
-      }
-      @media (max-width: 850px) {
-        .head,
-        .room {
-          display: block;
-        }
-        .head {
-          margin: 27px 0 22px;
-        }
-        .modes {
-          margin-top: 20px;
-          text-align: left;
-        }
-        .segment {
-          margin: 0 0 6px;
-        }
-        .library {
-          grid-template-columns: 1fr;
-          gap: 22px;
-        }
-        .case {
-          display: grid;
-          grid-template-columns: 32% 1fr;
-          gap: 16px;
-          border-top: 1px solid #c6c4bb;
-          padding-top: 22px;
-        }
-        .print {
-          aspect-ratio: 1;
-        }
-        .num {
-          display: none;
-        }
-        .copy {
-          padding: 0;
-        }
-        .case p {
-          font-size: 16px;
-          margin-bottom: 8px;
-        }
-        .copy h2 {
-          font-size: 24px;
-          margin: 5px 0 9px;
-        }
-        .case footer {
-          padding: 5px 0 0;
-          border: 0;
-          font-size: 13px;
-        }
-        .room {
-          padding-top: 12px;
-        }
-        aside button {
-          margin-bottom: 16px;
-        }
-        aside h1 {
-          font-size: 32px;
-          margin: 8px 0;
-        }
-        .person .portrait {
-          width: 54px;
-          height: 54px;
-        }
-        .person {
-          margin-top: 25px;
-        }
-        .option {
-          font-size: 16px;
-        }
-        .comparison span {
-          display: block;
-          float: none;
-        }
-      }
-      @media (max-width: 550px) {
-        .progress i {
-          display: none;
-        }
-        .logo {
-          font-size: 17px;
-          gap: 5px;
-        }
-        .logo svg {
-          width: 25px;
-        }
-        .progress {
-          font-size: 12px;
-        }
-        .head h1 {
-          font-size: 42px;
-        }
-        .head p {
-          font-size: 16px;
-        }
-        .copy small {
-          font-size: 10px;
-        }
-        .case {
-          gap: 13px;
-        }
-        .case footer {
-          font-size: 12px;
-        }
-        .segment button {
-          font-size: 14px;
-        }
-        .actions {
-          gap: 14px;
-        }
-      }
+:root{--ink:#1a1918;--stock:#f8f3e6;--red:#ff613c;--display:'Instrument Serif',Georgia,serif}
+body{min-height:100svh;color:var(--stock);background:radial-gradient(ellipse at 50% 30%,#31302c,#1b1a18 70%);font-family:"Dm Sans",sans-serif}
+body:after{content:'';pointer-events:none;position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.69' numOctaves='3'/%3E%3C/filter%3E%3Cpath d='M0 0H160V160H0Z' filter='url(%23n)' opacity='.095'/%3E%3C/svg%3E");background-size:155px;mix-blend-mode:screen}
+nav,main{width:min(1210px,91%)}
+nav{border-bottom:1px solid #ffffff3d;height:74px;gap:10px}
+.logo,.progress,.person,.segment,.actions,.head,.extra,.rangeTitle{display:flex;align-items:center;gap:10px}
+.logo{font-size:20px;font-weight:750;letter-spacing:-.055em}
+.logo svg{width:31px;fill:var(--stock)}
+.progress{gap:4px;font-size:14px;color:#eee8d8}
+.progress i{width:20px;height:5px;background:#615e59}
+.progress .done{background:var(--red)}
+.progress i:last-child,.progress i:last-of-type{margin-right:8px}
+.head{justify-content:space-between;margin:38px 0 34px;align-items:end}
+h1,h2,blockquote{font:400 54px/.98 var(--display);letter-spacing:-.032em}
+.head h1{font-size:clamp(72px,9.6vw,134px);line-height:.98;letter-spacing:-.048em}
+.head em{color:var(--red);padding-right:.05em}
+.head p{margin:12px 0 0;font-size:17px;color:#d0cdc4}
+.modes{text-align:right;font-size:13px;color:#dad4c9;padding-bottom:2px}
+.segment{border:1px solid #746e64;padding:4px;border-radius:40px;gap:2px;margin:0 0 9px auto;width:max-content}
+.segment button{font-size:14px;font-weight:600;padding:0 20px;min-height:36px;border-radius:30px}
+.segment [aria-pressed=true]{background:var(--stock);color:var(--ink)}
+.library{display:grid;grid-template-columns:repeat(3,1fr);gap:2.3%;align-items:stretch}
+.case{display:flex;flex-direction:column;text-align:left;min-width:0;position:relative;color:var(--ink);background:var(--stock);border-radius:6px;box-shadow:0 15px 24px #0004;transition:transform .24s ease-out}
+.case:hover,.case:focus-visible{transform:translateY(-8px) rotate(-.6deg)}
+.case:nth-child(2):hover{transform:translateY(-8px) rotate(.6deg)}
+.print{position:relative;width:100%;aspect-ratio:1.49;overflow:hidden;border-radius:6px 6px 0 0;background:#ded7c8}
+.portrait{width:100%;height:100%;background:url(portraits.jpg) 0 36%/300% auto no-repeat;transition:transform .42s cubic-bezier(.2,.7,.2,1)}
+.face1{background-position:50% 40%}.face2{background-position:100% 39%}
+.case:hover .portrait{transform:scale(1.06)}
+.num{position:absolute;top:14px;left:16px;font:italic 45px/.9 var(--display);letter-spacing:-.06em}
+.copy{display:flex;flex-direction:column;flex:1;width:100%;padding:22px 24px 0}
+.copy small,.kicker,.room small{font:600 11px/1.3 'Dm Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.copy h2{font-size:clamp(28px,3vw,43px);margin:10px 0 13px}
+.case p{font-size:16px;line-height:1.4;color:#534f47;margin:0 0 22px}
+.case footer{position:relative;margin-top:auto;padding:14px 0;border-top:1.5px dashed #afa898;font-size:14px}
+.case footer:before,.case footer:after{content:'';width:11px;height:21px;position:absolute;border-radius:0 22px 22px 0;background:#21201d;top:-11px;left:-25px}
+.case footer:after{left:auto;right:-25px;transform:rotate(180deg)}
+.case footer b,.go{background:var(--ink);border-radius:30px;padding:10px 17px;color:var(--stock);font-size:14px}
+.case footer b{transition:background .18s}
+.case:hover footer b,.case:focus-visible footer b,.go:hover{background:var(--red);color:var(--ink)}
+.room{display:grid;grid-template-columns:minmax(260px,34%) 1fr;gap:clamp(38px,5vw,94px);padding-top:30px}
+aside button{display:block;margin-bottom:12px}
+aside small{display:block;color:#f9a682}
+aside h1{margin:12px 0 18px}
+aside p{color:#e2ded4;max-width:38ch}
+aside .print{margin:0 0 24px;aspect-ratio:2;border-radius:4px}
+dl{display:grid;grid-template-columns:1fr auto;gap:9px;margin:22px 0 0;padding:20px 0;border-block:1px solid #8885}
+dd{text-align:right;font-weight:700}
+.talk{margin-top:54px;background:var(--stock);color:var(--ink);align-self:start;padding:clamp(26px,3.4vw,52px);border-radius:6px;box-shadow:0 20px 40px #0002}
+.talk p{margin-top:16px}.talk h2{font-size:clamp(38px,4vw,60px)}
+.person{font-size:14px;gap:14px}
+.person b{font-size:19px}
+.person .portrait{height:53px;width:53px;border-radius:50%}
+blockquote{font-size:clamp(32px,3.25vw,48px);line-height:1.08;margin:24px 0 32px}
+.kicker{color:#a3361a;margin-bottom:16px}
+.option{display:flex;align-items:center;gap:15px;text-align:left;border:1px solid #c8bfad;background:#fffdf6;width:100%;margin-top:9px;border-radius:5px;padding:15px}
+.option:before{content:attr(aria-keyshortcuts);padding:3px 8px;font:14px monospace;background:#ede9dc;border:1px solid #c8bfad;border-radius:4px}
+.option:hover,.option:focus-visible{background:#ffddbb;border-color:#aa5522;transform:translateX(4px)}
+input,meter{accent-color:#ce4226}
+.range strong{float:right;font-size:24px;margin-top:-6px;letter-spacing:-.05em}
+.extra{padding:12px;border:1px solid #bdb6a8;border-radius:5px;cursor:pointer}
+.extra input{width:20px;height:20px}
+.extra:has(:checked){background:#fbe1c7}
+#net:empty{display:none}
+.actions{margin-top:25px;flex-wrap:wrap;gap:8px 20px}
+.actions button:not(.go):hover,aside button:hover{text-decoration:underline}
+.go{padding:14px 24px;font-weight:600;font-size:16px}
+.score,.comparison{background:#eae5d7;padding:16px;margin-top:16px;border-radius:4px}
+.comparison span{float:right}
+meter{display:block;width:100%;height:16px;margin:6px 0;appearance:none;background:transparent}
+meter::-webkit-meter-bar{background:#d0ccb9;border:0}
+meter::-webkit-meter-optimum-value{background:#da4624}
+@media(max-width:1000px){.copy{padding:16px 15px 0}.case footer:before{left:-16px}.case footer:after{right:-16px}.case footer b{padding:9px 12px}.case p{font-size:15px}.room{gap:24px}.head h1{font-size:9.6vw}.head p{font-size:15px}}
+@media(max-width:760px){
+nav{height:62px}.logo{font-size:17px;gap:6px}.logo svg{width:25px}.progress{font-size:12px}.progress i{width:10px}
+.head{display:block;margin:24px 0 19px}.head h1{font-size:min(16vw,88px)}.head p{max-width:34ch}
+.modes{display:flex;align-items:center;gap:12px;margin-top:18px;text-align:left;line-height:1.25;font-size:12px}
+.segment{margin:0;padding:3px}.segment button{font-size:13px;padding:0 12px}
+.library{grid-template-columns:1fr;gap:23px;max-width:485px;margin:auto}
+.copy{padding:18px 20px 0}.case footer:before{left:-21px}.case footer:after{right:-21px}.copy h2{font-size:36px}.case p{margin-bottom:16px}.num{font-size:38px}
+.room{display:block;padding-top:6px}aside .print{width:88px;aspect-ratio:1;float:right;margin:0 0 4px 12px}aside h1{font-size:32px;margin:8px 0}
+aside p,dl{font-size:14px}dl{margin:12px 0 0;padding:10px 0;gap:4px}
+.talk{margin-top:14px;padding:20px}.talk blockquote{font-size:30px;margin:16px 0 20px}
+.option,.actions button,.extra{font-size:14px}.option{padding:12px;gap:9px}
+}
+@media(max-width:360px){.progress i{display:none}.copy h2{font-size:31px}}
     </style>
   </head>
   <body>
@@ -544,7 +247,9 @@
       function saveData(key, value) {
         try {
           localStorage.setItem(key, JSON.stringify(value));
-        } catch {}
+        } catch {
+          console.error(JSON.stringify({version:"2.1.0",operation:"save",code:"STORAGE_UNAVAILABLE"}));
+        }
       }
 
       const cases = [
@@ -628,20 +333,20 @@
       const results = loadData("negotiation-v1", {});
       const portrait = (j) => `<div class="portrait face${j}" aria-hidden="true"></div>`;
       const nav = () =>
-        `<nav><button class="logo" onclick="home()"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M1 4h23v16H11l-7 6v-6H1z"/><path fill="#ce4226" d="M13 22h13V11h9v17h-3v6l-8-6H13z"/></svg>Negotiation Lab</button><div class="progress">${cases.map((_, j) => `<i class="${results[j] ? "done" : ""}"></i>`).join("")}${Object.keys(results).length} of 3 practiced</div></nav>`;
+        `<nav><button class="logo" onclick="home()"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M1 4h23v16H11l-7 6v-6H1z"/><path fill="#ff613c" d="M13 22h13V11h9v17h-3v6l-8-6H13z"/></svg>Negotiation Lab</button><div class="progress">${cases.map((_, j) => `<i class="${results[j] ? "done" : ""}"></i>`).join("")}${Object.keys(results).length} of 3 practiced</div></nav>`;
       function home() {
         show(
           nav() +
             `<main class="enter">
- <div class="head"><div><h1>Across the table</h1><p>Choose a buyer. See how much of the deal you can keep.</p></div>
+ <div class="head"><div><h1>Across <em>the table.</em></h1><p>Three buyers. Three offers. What would you say next?</p></div>
  <div class="modes"><div class="segment">${["Guided", "Challenge"].map((m, k) => `<button aria-pressed="${coaching === !k}" onclick="coaching=${!k};home()">${m}</button>`).join("")}</div>
- <div>${coaching ? "See the margin as you negotiate." : "No hints until the debrief."}</div></div></div>
+ <div>${coaching ? "See the margin on each offer." : "No hints until the debrief."}</div></div></div>
  <section class="library">${cases
    .map(
      (d, j) => `<button class="case" onclick="start(${j})">
  <div class="print">${portrait(j)}<span class="num">0${j + 1}</span></div>
  <div class="copy"><small>${d.who} · ${d.kind}</small><h2>${d.item}</h2><p>“${d.ask}”</p>
- <footer><span>${results[j] ? "Best " + usd(+results[j]) : usd(d.base) + " ask"}</span><b>${results[j] ? "Replay" : "Negotiate"} ↗</b></footer></div></button>`,
+ <footer><span>${results[j] ? "Best " + usd(+results[j]) : usd(d.base) + " ask"}</span><b>${results[j] ? "Replay" : "Negotiate"} →</b></footer></div></button>`,
    )
    .join("")}</section>
  </main>`,
@@ -661,7 +366,7 @@
       function frame(content) {
         show(
           nav() +
-            `<main class="room enter"><aside><button onclick="home()">← All cases</button><small>Case 0${i + 1} / 03</small><h1>${c.item}</h1><p>${c.context}</p><dl><dt>Asking price</dt><dd>${usd(c.base)}</dd><dt>Alternative</dt><dd>${usd(c.floor)}</dd></dl></aside><section class="talk">${content}</section></main>`,
+            `<main class="room enter"><aside><button onclick="home()">← All cases</button><div class="print">${portrait(i)}</div><small>Case 0${i + 1} / 03</small><h1>${c.item}</h1><p>${c.context}</p><dl><dt>Asking price</dt><dd>${usd(c.base)}</dd><dt>Alternative</dt><dd>${usd(c.floor)}</dd></dl></aside><section class="talk">${content}</section></main>`,
         );
       }
       const person = () =>
@@ -679,7 +384,7 @@
             ]
               .map((s, j) => ({ s, j }))
               .sort((a, b) => (coaching ? a.j - b.j : ((a.j + offset) % 4) - ((b.j + offset) % 4)))
-              .map(({ s, j }) => `<button class="option" onclick="reply(${j})">${s}</button>`)
+              .map(({ s, j }, slot) => `<button class="option" aria-keyshortcuts="${slot+1}" onclick="reply(${j})">${s}</button>`)
               .join(""),
         );
       }
@@ -766,6 +471,12 @@
  <p>${c.who} could approve more. Ask “${c.discover}” before naming a lower price.</p>
  <div class="actions"><button class="go" onclick="start(${i})">Practice again</button><button onclick="finish(last.value,last.cost,last.msg)">Back to debrief</button></div>`);
       }
+      document.onkeydown = event => {
+        if (event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
+        if (/^[1-4]$/.test(event.key)) {
+          document.querySelector(`.option[aria-keyshortcuts="${event.key}"]`)?.click();
+        }
+      };
       home();
     </script>
   </body>
