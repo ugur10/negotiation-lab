@@ -41,6 +41,11 @@ try {
     await page.getByRole("slider").press("ArrowLeft");
     assert.equal(await page.locator(".balance.behind b").innerText(),"−$300");
     await page.getByRole("slider").press("ArrowRight");
+    await page.locator("#match").press("Enter");
+    assert.equal(await page.getByRole("slider").inputValue(), "51800");
+    assert.match(await page.locator("#net").innerText(), /matches/);
+    for (let i = 0; i < 4; i++) await page.getByRole("slider").press("Shift+ArrowRight");
+    assert.equal(await page.getByRole("slider").inputValue(), "52000");
     await page.getByText("Send offer", { exact: false }).click();
     await page.getByText("Review choices").click();
     await page.getByText("Your result was $50,200", { exact: false }).waitFor();

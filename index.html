@@ -284,6 +284,28 @@ aside p,dl{font-size:14px}dl{margin:12px 0 0;padding:10px 0;gap:4px}
 .room:has(.range) .actions{margin-top:16px}
 .extra:has(:focus-visible){outline:2px solid #a5411c;outline-offset:3px}
 @media(min-width:761px){.talk:has(.range){margin-top:24px}.talk:has(.range) blockquote{font-size:clamp(30px,2.9vw,42px);margin:18px 0 24px}}
+
+      .terms{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:15px 0 9px;flex-wrap:wrap}
+      .terms small{font-size:13px;font-weight:650;letter-spacing:.08em;text-transform:uppercase}
+      .terms #quote{font:400 clamp(44px,4.4vw,68px)/1 "Instrument Serif",serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+      .terms:has(+ .range:focus-within) #quote{color:#a33005}
+      .talk .range{display:block;margin:0}
+      .talk .range input{margin:0;cursor:ew-resize}
+      .talk #limitPrice{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+      #limitPrice:empty,.talk #limitPrice:has(#markLine:empty){display:none}
+      #markLine{flex:1;min-width:100%;height:0}
+      #markLine:has(i) .threshold{font-size:0}
+      #markLine:has(i) .threshold:before{display:none}
+      #markLine:not(:has(i)){height:auto}
+      #match[hidden]{display:none}
+      #match{display:inline-flex;align-self:flex-start;align-items:center;gap:7px;border-radius:6px;background:#f8e1c5;color:#702809;font-size:14px;min-height:38px;padding:7px 12px;font-weight:630}
+      #match:hover,#match:focus-visible{background:#292019;color:#fff3d9}
+      #match:before{content:"";width:12px;height:12px;border:2px solid;border-radius:50%;background:radial-gradient(currentColor 2px,transparent 3px)}
+      #match[aria-pressed=true]{background:#d7ebcf;color:#225138}
+      .talk .extra:has(input:checked){outline:1px solid #9e603a;background:#fff9ec}
+      .case:focus-visible{outline:3px solid #ffb26f;outline-offset:6px}
+      @media(prefers-reduced-motion:no-preference){#match{transition:background .18s,color .18s}.terms #quote{transition:color .2s}}
+
     </style>
   </head>
   <body>
@@ -504,11 +526,28 @@ aside p,dl{font-size:14px}dl{margin:12px 0 0;padding:10px 0;gap:4px}
           ${required<=ceiling?'<i aria-hidden="true"></i>':''}
           Match alternative · <b>${usd(required)}</b>${required>ceiling?" (above your ceiling)":""}</span>`;
       }
+      function nudgeOffer(event) {
+        if (event.shiftKey || event.altKey || event.ctrlKey || event.metaKey) return;
+        const direction = { ArrowLeft: -1, ArrowDown: -1, ArrowUp: 1, ArrowRight: 1 }[event.key];
+        if (!direction) return;
+        event.preventDefault();
+        event.target.value = price + direction * c.step / 2;
+        price = Number(event.target.value);
+        update();
+      }
+      function matchAlternative() {
+        const target = c.floor + (extra ? c.cost : 0);
+        if (!coaching || target > ceiling || target < c.min) return;
+        price = target;
+        document.querySelector(".range input").value = price;
+        update();
+      }
       function counter(msg) {
         frame(
           person() +
             `<blockquote>“${msg}”</blockquote><div class="kicker">Offer ${turn} of 2</div>
- <label class="range">Your price <strong id="quote">${usd(price)}</strong><input type="range" min="${c.min}" max="${ceiling}" step="${c.step / 2}" value="${price}" oninput="price=+this.value;update()"></label><div id="limitPrice"></div>
+ <div class="terms"><small id="offerLabel">Your price</small><strong id="quote">${usd(price)}</strong></div>
+ <label class="range"><input type="range" aria-labelledby="offerLabel" min="${c.min}" max="${ceiling}" step="50" title="Use Shift and an arrow key for $50 steps" onkeydown="nudgeOffer(event)" value="${price}" oninput="price=+this.value;update()"></label><div id="limitPrice"><div id="markLine"></div>${coaching ? '<button type="button" id="match" onclick="matchAlternative()">Match alternative</button>' : ''}</div>
  <label class="extra"><input type="checkbox" ${extra ? "checked" : ""} onchange="extra=this.checked;update()">${c.need} · ${usd(c.cost)} cost</label>
  <div id="trade"></div><p aria-live="polite" id="net"></p><div class="actions"><button class="go" onclick="send()">Send offer →</button><button onclick="finish(null,0,'You chose the backup offer.')">Walk away</button></div>`,
         );
@@ -520,7 +559,12 @@ aside p,dl{font-size:14px}dl{margin:12px 0 0;padding:10px 0;gap:4px}
         slider.style?.setProperty("--pct",100*(price-c.min)/(ceiling-c.min)+"%");
         slider.setAttribute?.("aria-valuetext",usd(price));
         if (!coaching) return;
-        document.querySelector("#limitPrice").innerHTML=fallbackMark();
+        document.querySelector("#markLine").innerHTML = fallbackMark();
+        const match = document.querySelector("#match");
+        const target = c.floor + (extra ? c.cost : 0);
+        match.hidden = target > ceiling || target < c.min;
+        match.textContent = price === target ? "Matched at " + usd(target) : "Match alternative at " + usd(target);
+        match.setAttribute?.("aria-pressed", String(price === target));
         const scale=document.querySelector("#trade");
         const previous=scale.querySelector(".ruler i");
         const old=previous?.getBoundingClientRect().width;
