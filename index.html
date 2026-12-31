@@ -471,14 +471,19 @@ aside p,dl{font-size:14px}dl{margin:12px 0 0;padding:10px 0;gap:4px}
           <p>${opener===2?"Before saying yes, ask what could unlock more budget.":opener===1?"You named a lower price first. Try trading an extra for a commitment.":opener===3?"Keep your alternative open while testing what the buyer values.":netTip(r.net)}</p></section>`;
       }
       function netTip(net){
+        if(opener===4)return "You reopened with a package. Compare the net result with your previous deal and your alternative.";
         return net<c.floor?"You uncovered the constraint but gave up too much. Check the net value against your alternative.":"You tested the buyer’s constraint first. Compare the value of the extra with its delivery cost.";
       }
-      function respondAgain(j){
-        opener=0;
+      function respondAgain(){
+        opener=4;
         reason=c.why;
-        trail.push("You used the last round to reopen the discussion without lowering your price.");
+        trail.push("You reopened the discussion using the previous outcome.");
         turn=1;
-        price=coaching ? c.limit+c.trade : c.base;
+        extra=true;
+        const earlier=memory[i];
+        const target=earlier.walk ? c.floor : Math.max(c.floor,earlier.net);
+        price=Math.min(c.base, target+c.cost);
+        trail.push("Your package includes the extra and starts from "+usd(target)+" after costs.");
         return counter(c.why+" "+c.offer);
       }
       function start(j) {
@@ -507,7 +512,7 @@ aside p,dl{font-size:14px}dl{margin:12px 0 0;padding:10px 0;gap:4px}
         frame(
           person() +
             (memory[i]?`<div class="returning"><b>Last time · ${usd(memory[i].net)} net</b> ${memory[i].walk?"We left without a deal. What could you change?":"We’ve worked together before. Can you improve the package?"}
-              <button onclick="respondAgain(0)">Revisit the constraint →</button></div>`:"")+
+              <button onclick="respondAgain()">Build a package from last time →</button></div>`:"")+
             `<blockquote>“${c.ask}”</blockquote><div class="replies" role="group" tabindex="-1" aria-label="Choose your reply"><div class="kicker">Choose your reply</div>` +
             [
               c.discover,

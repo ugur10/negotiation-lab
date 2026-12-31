@@ -131,7 +131,7 @@ check("A repeat buyer remembers the last outcome without counting the review twi
  start(0);reply(2);assert.equal(memory[0].count,1);
  finish(last.value,last.cost,last.msg);assert.equal(memory[0].count,1);
  start(0);assert.match(root.innerHTML,/Last time/);
- respondAgain(0);assert.equal(turn,1);assert.equal(reason,c.why);
+ respondAgain();assert.equal(extra,true);assert.equal(price,51800);assert.equal(turn,1);assert.equal(reason,c.why);
  price=c.limit+c.trade;extra=true;send();
  assert.equal(memory[0].count,2);assert.equal(memory[0].net,50200);
  start(1);assert.doesNotMatch(root.innerHTML,/Last time/);
