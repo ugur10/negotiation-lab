@@ -9,7 +9,7 @@ Practice a sales conversation and see what each concession costs.
 <details>
 <summary>Usage and local setup</summary>
 
-Choose a reply with **1–4**. In Guided mode, the price slider marks the point where the deal matches your next best offer. [Review the deal](docs/detail-1440.png), then try Challenge without hints.
+Replay a case to revisit the last outcome and see how often you asked, conceded or walked away. Choose a reply with **1–4**. In Guided mode, the price slider marks the point where the deal matches your next best offer. [Review the deal](docs/detail-1440.png), then try Challenge without hints.
 
 [Desktop](docs/home-1440.png) · [Mobile](docs/home-390.png)
 
