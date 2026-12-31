@@ -307,7 +307,14 @@ aside p,dl{font-size:14px}dl{margin:12px 0 0;padding:10px 0;gap:4px}
       @media(prefers-reduced-motion:no-preference){#match{transition:background .18s,color .18s}.terms #quote{transition:color .2s}}
 
     </style>
-  </head>
+  <style>
+.returning,.practice{border-radius:12px;background:#eeeae0;color:#232424;padding:15px 18px;margin:16px 0;font-size:15px;line-height:1.4}
+.returning b,.practice strong{display:block;font-size:14px;margin-bottom:5px}
+.returning button{display:block;color:#175345;font-weight:bold;padding:9px 0 0;text-align:left;background:none;border:0}
+.habits{height:10px;margin:12px 0 8px;border-radius:8px;background:linear-gradient(90deg,#106953 var(--q),#dc542f var(--q) var(--a),#b4afa2 var(--a))}
+.practice small{font-size:13px;letter-spacing:0;text-transform:none;color:#454239}
+.practice p{font-size:15px;margin:9px 0 0}
+</style></head>
   <body>
     <div id="app"></div>
     <script>
@@ -438,7 +445,50 @@ aside p,dl{font-size:14px}dl{margin:12px 0 0;padding:10px 0;gap:4px}
  </main>`,
         );
       }
+      // Keep a small, per-buyer practice record. No conversation text is stored.
+      const previousSessions = loadData("negotiation-practice", []);
+      const memory = cases.map((_,j)=>{
+        const r=previousSessions?.[j];
+        return r && [r.net,r.count,r.questions,r.accepts].every(n=>Number.isSafeInteger(n)&&n>=0) &&
+          r.count>0 && r.accepts+r.questions<=r.count && typeof r.walk==="boolean" ? r : null;
+      });
+      let recorded=false, opener=-1;
+      function rememberOutcome(net,walk){
+        if(recorded)return;
+        recorded=true;
+        const prev=memory[i];
+        memory[i]={net,walk,count:(prev?.count||0)+1,questions:(prev?.questions||0)+Number(opener===0),
+          accepts:(prev?.accepts||0)+Number(opener===2)};
+        saveData("negotiation-practice",memory);
+      }
+      function practice(){
+        const r=memory[i];
+        if(!r)return "";
+        const question=r.questions/r.count*100,accepted=r.accepts/r.count*100;
+        return `<section class="practice"><strong>Opening habits · ${r.count} round${r.count===1?"":"s"}</strong>
+          <div class="habits" aria-hidden="true" style="--q:${question}%;--a:${question+accepted}%"></div>
+          <small>Asked first ${r.questions} · Accepted ${r.accepts} · Other ${r.count-r.questions-r.accepts}</small>
+          <p>${opener===2?"Before saying yes, ask what could unlock more budget.":opener===1?"You named a lower price first. Try trading an extra for a commitment.":opener===3?"Keep your alternative open while testing what the buyer values.":netTip(r.net)}</p></section>`;
+      }
+      function netTip(net){
+        if(opener===4)return "You reopened with a package. Compare the net result with your previous deal and your alternative.";
+        return net<c.floor?"You uncovered the constraint but gave up too much. Check the net value against your alternative.":"You tested the buyer’s constraint first. Compare the value of the extra with its delivery cost.";
+      }
+      function respondAgain(){
+        opener=4;
+        reason=c.why;
+        trail.push("You reopened the discussion using the previous outcome.");
+        turn=1;
+        extra=true;
+        const earlier=memory[i];
+        const target=earlier.walk ? c.floor : Math.max(c.floor,earlier.net);
+        price=Math.min(c.base, target+c.cost);
+        trail.push("Your package includes the extra and starts from "+usd(target)+" after costs.");
+        return counter(c.why+" "+c.offer);
+      }
       function start(j) {
+        recorded=false;
+        opener=-1;
         i = j;
         c = cases[i];
         turn = 0;
@@ -461,6 +511,8 @@ aside p,dl{font-size:14px}dl{margin:12px 0 0;padding:10px 0;gap:4px}
         const offset = Math.floor(Math.random() * 4);
         frame(
           person() +
+            (memory[i]?`<div class="returning"><b>Last time · ${usd(memory[i].net)} net</b> ${memory[i].walk?"We left without a deal. What could you change?":"We’ve worked together before. Can you improve the package?"}
+              <button onclick="respondAgain()">Build a package from last time →</button></div>`:"")+
             `<blockquote>“${c.ask}”</blockquote><div class="replies" role="group" tabindex="-1" aria-label="Choose your reply"><div class="kicker">Choose your reply</div>` +
             [
               c.discover,
@@ -476,6 +528,7 @@ aside p,dl{font-size:14px}dl{margin:12px 0 0;padding:10px 0;gap:4px}
         document.querySelector(".replies")?.focus?.({preventScroll:true});
       }
       function reply(j) {
+        opener=j;
         if (j === 2)
           return finish(
             c.limit,
@@ -601,12 +654,14 @@ aside p,dl{font-size:14px}dl{margin:12px 0 0;padding:10px 0;gap:4px}
       function finish(value, cost, msg) {
         const net = value === null ? c.floor : value - cost;
         const best = Math.max(c.floor, c.limit, c.limit + c.trade - c.cost);
+        rememberOutcome(net,value===null);
         results[i] = Math.max(results[i] || 0, net);
         saveData("negotiation-v1", results);
         last = { net, best, value, cost, msg };
         frame(`<div class="kicker">Debrief</div><h2>${net === best ? "You found the best terms." : net < c.floor ? "A costly yes." : value === null ? "You kept your fallback." : "A deal, with room to move."}</h2>
  <p>${msg}</p><dl><dt>${value === null ? "Alternative" : "After costs"}</dt><dd>${usd(net)}</dd><dt>Best available</dt><dd>${usd(best)}</dd></dl>
  <section class="score"><strong>${best === net ? "Full value captured" : usd(best - net) + " left on the table"}</strong><meter min="${Math.min(c.min, net)}" max="${best}" value="${net}" aria-label="Net value"></meter>${value === null ? "Backup offer" : usd(value) + " less " + usd(cost) + " in extras"}</section>${trail.map((s) => `<p>${s}</p>`).join("")}<p><strong>Try this line</strong><br>“If we ${c.need.toLowerCase()}, could you approve ${usd(c.limit + c.trade)}?”</p>
+ ${practice()}
  <p>The extra costs ${usd(c.cost)} and unlocks ${usd(c.trade)} in budget. That leaves ${usd(best - c.floor)} more than the alternative.</p>
  <div class="actions"><button class="go" onclick="${i < 2 ? "start(" + (i + 1) + ")" : "home()"}">${i < 2 ? "Next case" : "All cases"} →</button><button onclick="start(${i})">Try again</button><button onclick="review()">Review choices</button></div>`);
       }
