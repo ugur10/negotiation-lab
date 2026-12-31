@@ -18,3 +18,5 @@ Open `index.html` in a browser. No installation required.
 Run `node --test` with Node.js 22+. To refresh the screenshots, install Playwright with `npm install --no-save --package-lock=false playwright@1.56.1`, then run `npx playwright install chromium` and `node capture.mjs`.
 
 </details>
+
+[MIT License](LICENSE) · [Font notices](type.css)
